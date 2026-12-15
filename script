@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Un mensaje para Marzel</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (editorial serif), Dancing Script (cálida cursiva), Plus Jakarta Sans (limpia) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            creamDark: '#F2ECE1',
+            gold: '#C5A059',
+            goldBright: '#D4AF37',
+            goldSoft: '#E9D8B4',
+            rosePastel: '#F9E6EA',
+            lavenderPastel: '#EFEAF8',
+            peachPastel: '#FDECE0',
+            mintPastel: '#E6F4EC',
+            ink: '#3B322C',
+            inkMuted: '#7A6D63'
+          },
+          fontFamily: {
+            serifEditorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            scriptWarm: ['"Dancing Script"', 'cursive'],
+            sansClean: ['"Plus Jakarta Sans"', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(74, 57, 43, 0.08)',
+            card: '0 18px 40px -15px rgba(74, 57, 43, 0.12)',
+            goldGlow: '0 0 0 3px rgba(197, 160, 89, 0.22)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estilos base cálidos y animaciones personalizadas */
+    body {
+      background-color: #FAF6F0;
+      color: #3B322C;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .bg-subtle-pattern {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(249, 230, 234, 0.65) 0%, transparent 42%),
+        radial-gradient(circle at 88% 15%, rgba(239, 234, 248, 0.65) 0%, transparent 44%),
+        radial-gradient(circle at 82% 85%, rgba(253, 236, 224, 0.7) 0%, transparent 45%),
+        radial-gradient(circle at 18% 85%, rgba(230, 244, 236, 0.55) 0%, transparent 42%);
+    }
+
+    /* Estilos de papel para las cartas */
+    .paper-cream {
+      background: linear-gradient(160deg, #FFFDF9 0%, #FAF4E8 100%);
+      border-color: #E7DEC9;
+    }
+    .paper-rose {
+      background: linear-gradient(160deg, #FFF7F9 0%, #F9E6EA 100%);
+      border-color: #F0CED6;
+    }
+    .paper-lavender {
+      background: linear-gradient(160deg, #FAF8FF 0%, #EFEAF8 100%);
+      border-color: #DDD4F0;
+    }
+    .paper-peach {
+      background: linear-gradient(160deg, #FFF9F5 0%, #FDECE0 100%);
+      border-color: #F4D5C0;
+    }
+
+    /* Adornos de carta */
+    .ornament-gold-border {
+      box-shadow: inset 0 0 0 1px rgba(197, 160, 89, 0.45), inset 0 0 0 6px rgba(255, 255, 255, 0.45);
+    }
+
+    /* Animación de despliegue de carta física */
+    @keyframes unfoldLetter {
+      0% {
+        opacity: 0;
+        transform: perspective(900px) rotateX(-24deg) scaleY(0.75) translateY(-16px);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(900px) rotateX(0deg) scaleY(1) translateY(0);
+      }
+    }
+    .animate-unfold {
+      animation: unfoldLetter 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform-origin: top center;
+    }
+
+    /* Animación de sobre viajando al enviar */
+    @keyframes flyToMailbox {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(0deg);
+      }
+      45% {
+        opacity: 1;
+        transform: translate(18vw, -10vh) scale(0.92) rotate(-4deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(38vw, 34vh) scale(0.32) rotate(6deg);
+      }
+    }
+    .animate-fly-envelope {
+      animation: flyToMailbox 1.25s cubic-bezier(0.35, 0.05, 0.25, 1) forwards;
+    }
+
+    /* Flotación suave del icono de sobre */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-gentle-float {
+      animation: gentleFloat 3s ease-in-out infinite;
+    }
+
+    /* Destello celebratorio para primera carta */
+    @keyframes sparklePop {
+      0% { transform: scale(0.6) rotate(-8deg); opacity: 0; }
+      60% { transform: scale(1.06) rotate(2deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .animate-sparkle-pop {
+      animation: sparklePop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Scrollbar sutil */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF6F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #DFD2BA;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C5A059;
+    }
+  </style>
+</head>
+<body class="bg-subtle-pattern min-h-screen flex flex-col selection:bg-rosePastel selection:text-ink">
+
+  <!-- Barra superior elegante y minimalista -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-cream/85 border-b border-goldSoft/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Marca / Título del sitio -->
+      <button id="nav-home-btn" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <span class="w-9 h-9 rounded-full bg-gradient-to-br from-goldSoft to-gold/30 border border-gold/50 flex items-center justify-center text-gold transition-transform duration-300 group-hover:scale-105">
+          <!-- Icono de sello / corazón dorado -->
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </span>
+        <div>
+          <span class="block font-serifEditorial font-bold text-lg sm:text-xl leading-none text-ink tracking-tight">
+            Un mensaje para Marzel
+          </span>
+          <span id="backend-status-badge" class="inline-flex items-center gap-1.5 text-[11px] text-inkMuted mt-0.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+            Modo local en memoria (configurable con Firebase)
+          </span>
+        </div>
+      </button>
+
+      <!-- Navegación derecha -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Botón Configuración Firebase -->
+        <button id="open-firebase-btn"
+          class="px-3 py-1.5 rounded-full text-xs font-medium border border-gold/40 bg-white/80 hover:bg-goldSoft/40 text-ink transition flex items-center gap-1.5"
+          title="Configurar conexión real con Firebase Auth y Firestore">
+          <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span class="hidden sm:inline">Firebase</span>
+        </button>
+
+        <!-- Estado de sesión / Botón ingresar o salir -->
+        <div id="header-auth-controls" class="flex items-center gap-2">
+          <!-- Se rellena dinámicamente -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenedor de notificaciones flotantes discretas (arriba derecha) -->
+  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-2 sm:px-0"></div>
+
+  <!-- Contenido principal -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 1: PORTADA EMOTIVA («Envíale un mensaje de agradecimiento a Marzel Aranguren») -->
+    <!-- ===================================================================== -->
+    <section id="view-landing" class="view-section">
+      <div class="max-w-4xl mx-auto text-center py-6 sm:py-12">
+        <!-- Etiqueta dorada superior -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rosePastel/80 border border-gold/35 text-ink text-xs sm:text-sm font-medium mb-6 shadow-soft">
+          <span class="text-gold">✦</span>
+          <span>Un espacio cálido para expresar gratitud</span>
+          <span class="text-gold">✦</span>
+        </div>
+
+        <!-- Título principal solicitado -->
+        <h1 class="font-serifEditorial font-bold text-4xl sm:text-6xl md:text-[3.75rem] leading-[1.12] text-ink tracking-tight mb-5">
+          Envíale un mensaje de agradecimiento a <span class="italic text-gold">Marzel Aranguren</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-inkMuted max-w-2xl mx-auto leading-relaxed mb-8">
+          A veces un gesto, una palabra a tiempo o una presencia sincera cambian un día entero. Escribe una carta personalizada, elige su papel y guarda un recuerdo que perdure.
+        </p>
+
+        <!-- Contador destacado de personas distintas que le han enviado cartas a Marzel -->
+        <div class="inline-flex flex-col sm:flex-row items-center gap-3 sm:gap-6 px-6 py-4 rounded-2xl bg-white/85 border border-goldSoft shadow-soft mb-9">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-peachPastel border border-gold/35 flex items-center justify-center text-gold font-serifEditorial font-bold text-xl">
+              <span id="landing-senders-count">0</span>
+            </div>
+            <div class="text-left">
+              <p class="text-sm font-semibold text-ink">
+                <span id="landing-senders-label">personas distintas</span> han enviado cartas
+              </p>
+              <p class="text-xs text-inkMuted">Cada agradecimiento suma a este rincón especial</p>
+            </div>
+          </div>
+          <div class="hidden sm:block h-8 w-px bg-goldSoft"></div>
+          <div class="text-xs text-inkMuted flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>Buzón en tiempo real</span>
+          </div>
+        </div>
+
+        <!-- Botón principal «Comenzar» -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button id="btn-comenzar"
+            class="w-full sm:w-auto px-9 py-4 rounded-full bg-gradient-to-r from-gold to-goldBright text-white font-semibold text-base shadow-card hover:shadow-lg hover:brightness-105 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2.5">
+            <span>Comenzar</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </button>
+
+          <button id="btn-landing-write-direct"
+            class="w-full sm:w-auto px-7 py-4 rounded-full bg-white/90 hover:bg-rosePastel/60 text-ink font-medium text-base border border-gold/45 shadow-soft transition-all duration-200 flex items-center justify-center gap-2">
+            <span>Escribir una carta</span>
+            <span>✉️</span>
+          </button>
+        </div>
+
+        <!-- Tarjetas suaves informativas (3 momentos) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-14 text-left">
+          <div class="p-6 rounded-2xl bg-creamDark/70 border border-goldSoft/80 shadow-soft">
+            <div class="w-10 h-10 rounded-xl bg-rosePastel flex items-center justify-center text-lg mb-3.5">🌸</div>
+            <h3 class="font-serifEditorial font-bold text-xl text-ink mb-1.5">Identidad cuidada</h3>
+            <p class="text-sm text-inkMuted leading-relaxed">
+              Crea tu nombre de usuario único. La cuenta de <strong>marze</strong> está protegida con autenticación para evitar suplantaciones.
+            </p>
+          </div>
+          <div class="p-6 rounded-2xl bg-lavenderPastel/65 border border-goldSoft/80 shadow-soft">
+            <div class="w-10 h-10 rounded-xl bg-white/80 flex items-center justify-center text-lg mb-3.5">🖋️</div>
+            <h3 class="font-serifEditorial font-bold text-xl text-ink mb-1.5">Cartas con alma</h3>
+            <p class="text-sm text-inkMuted leading-relaxed">
+              Elige papel pastel, tipografías cálidas, adornos dorados y emojis, y revisa la vista previa antes de enviarla.
+            </p>
+          </div>
+          <div class="p-6 rounded-2xl bg-peachPastel/65 border border-goldSoft/80 shadow-soft">
+            <div class="w-10 h-10 rounded-xl bg-white/80 flex items-center justify-center text-lg mb-3.5">💌</div>
+            <h3 class="font-serifEditorial font-bold text-xl text-ink mb-1.5">Entrega en tiempo real</h3>
+            <p class="text-sm text-inkMuted leading-relaxed">
+              Tu sobre viaja al buzón de Marzel y aparece al instante, con opción de respuesta, favoritas y lectura animada.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 2: REGISTRO E INICIO DE SESIÓN (CON PREVENCIÓN DE SUPLANTACIÓN) -->
+    <!-- ===================================================================== -->
+    <section id="view-auth" class="view-section hidden">
+      <div class="max-w-lg mx-auto">
+        <button data-back-home class="inline-flex items-center gap-1.5 text-sm text-inkMuted hover:text-ink mb-6 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+          </svg>
+          <span>Volver a la portada</span>
+        </button>
+
+        <div class="bg-white/95 border border-goldSoft rounded-3xl p-6 sm:p-9 shadow-card">
+          <div class="text-center mb-7">
+            <span class="inline-block px-3 py-1 rounded-full bg-creamDark text-gold text-xs font-semibold tracking-wide uppercase mb-2">
+              Acceso y Registro
+            </span>
+            <h2 class="font-serifEditorial font-bold text-3xl text-ink">
+              Crea o ingresa a tu cuenta
+            </h2>
+            <p class="text-sm text-inkMuted mt-1.5">
+              Elige un nombre de usuario único. Si escribes <strong class="text-ink">marze</strong>, se aplicará validación estricta de su cuenta.
+            </p>
+          </div>
+
+          <!-- Pestañas Iniciar Sesión / Registrarse -->
+          <div class="grid grid-cols-2 p-1 rounded-xl bg-creamDark border border-goldSoft/70 mb-6">
+            <button id="tab-login" type="button"
+              class="py-2.5 rounded-lg text-sm font-semibold bg-white text-ink shadow-sm transition">
+              Iniciar sesión
+            </button>
+            <button id="tab-register" type="button"
+              class="py-2.5 rounded-lg text-sm font-semibold text-inkMuted hover:text-ink transition">
+              Registrarse
+            </button>
+          </div>
+
+          <!-- Aviso dinámico sobre «marze» -->
+          <div id="marze-protection-notice" class="mb-5 p-3.5 rounded-2xl bg-lavenderPastel/70 border border-gold/35 text-xs text-ink leading-relaxed hidden">
+            <!-- Rellenado dinámicamente según si marze existe o no -->
+          </div>
+
+          <form id="auth-form" class="space-y-4">
+            <div>
+              <label for="auth-username" class="block text-sm font-medium text-ink mb-1.5">
+                Nombre de usuario único
+              </label>
+              <input id="auth-username" type="text" required autocomplete="username"
+                placeholder="Ej. marze, camila_r, mateo99"
+                class="w-full px-4 py-3 rounded-xl bg-cream/60 border border-goldSoft focus:bg-white focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20 text-ink text-sm transition" />
+              <p id="username-hint" class="text-[11px] text-inkMuted mt-1">
+                Se normalizará en minúsculas (3 a 24 caracteres: letras, números, guion o guion bajo).
+              </p>
+            </div>
+
+            <div>
+              <label for="auth-password" class="block text-sm font-medium text-ink mb-1.5">
+                Contraseña
+              </label>
+              <input id="auth-password" type="password" required autocomplete="current-password"
+                placeholder="Mínimo 6 caracteres"
+                class="w-full px-4 py-3 rounded-xl bg-cream/60 border border-goldSoft focus:bg-white focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20 text-ink text-sm transition" />
+            </div>
+
+            <div id="auth-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium"></div>
+
+            <button id="auth-submit-btn" type="submit"
+              class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold to-goldBright text-white font-semibold text-sm shadow-soft hover:brightness-105 transition flex items-center justify-center gap-2">
+              <span>Continuar</span>
+            </button>
+          </form>
+
+          <!-- Acceso rápido para pruebas locales (no suplanta a marze si ya tiene contraseña) -->
+          <div class="mt-6 pt-5 border-t border-goldSoft/70">
+            <p class="text-[11px] text-inkMuted text-center mb-2.5">
+              ¿Quieres probar rápido como remitente invitado?
+            </p>
+            <button id="btn-demo-sender" type="button"
+              class="w-full py-2.5 px-4 rounded-xl bg-creamDark hover:bg-peachPastel/80 text-ink text-xs font-medium border border-goldSoft transition">
+              Entrar como invitado de prueba (ej. sofia_luz)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 3: PANEL PRINCIPAL DEL USUARIO (ESCRIBIR CARTA / ENVIADAS / RESPUESTAS) -->
+    <!-- ===================================================================== -->
+    <section id="view-dashboard" class="view-section hidden">
+      <!-- Cabecera de bienvenida -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-white/90 border border-goldSoft rounded-3xl p-6 sm:p-7 shadow-soft mb-8">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-creamDark text-xs font-medium text-inkMuted mb-2">
+            <span>Sesión activa como</span>
+            <strong id="dashboard-current-user" class="text-ink">@usuario</strong>
+            <span id="dashboard-marze-badge" class="hidden px-2 py-0.5 rounded-full bg-gold/20 text-gold font-semibold text-[11px]">
+              Destinataria principal
+            </span>
+          </div>
+          <h2 class="font-serifEditorial font-bold text-3xl sm:text-4xl text-ink">
+            Un rincón dedicado a Marzel Aranguren
+          </h2>
+          <p class="text-sm text-inkMuted mt-1">
+            <strong id="dashboard-senders-count" class="text-ink">0</strong> personas distintas han enviado cartas a Marzel hasta ahora.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="btn-go-compose"
+            class="px-6 py-3 rounded-full bg-gradient-to-r from-gold to-goldBright text-white font-semibold text-sm shadow-soft hover:brightness-105 transition flex items-center gap-2">
+            <span>Escribir una carta</span>
+            <span>✉️</span>
+          </button>
+
+          <button id="btn-go-mailbox-view"
+            class="px-5 py-3 rounded-full bg-creamDark hover:bg-rosePastel/70 text-ink font-semibold text-sm border border-goldSoft transition flex items-center gap-2">
+            <span id="dashboard-mailbox-btn-label">Mi buzón privado</span>
+            <span id="dashboard-unread-pill" class="px-2 py-0.5 rounded-full bg-gold text-white text-xs font-bold">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cartas enviadas por el usuario actual y respuestas recibidas de Marzel -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white/85 border border-goldSoft rounded-3xl p-6 shadow-soft">
+          <h3 class="font-serifEditorial font-bold text-2xl text-ink mb-1">Tus cartas enviadas</h3>
+          <p class="text-xs text-inkMuted mb-4">Mensajes que has dedicado a Marzel y cualquier respuesta que te haya escrito.</p>
+          <div id="sent-letters-list" class="space-y-3.5 max-h-[460px] overflow-y-auto pr-1">
+            <!-- Rellenado dinámicamente -->
+          </div>
+        </div>
+
+        <div class="bg-white/85 border border-goldSoft rounded-3xl p-6 shadow-soft">
+          <h3 class="font-serifEditorial font-bold text-2xl text-ink mb-1">Respuestas recibidas</h3>
+          <p class="text-xs text-inkMuted mb-4">Notas de agradecimiento o respuesta dirigidas directamente a tu cuenta.</p>
+          <div id="direct-replies-list" class="space-y-3.5 max-h-[460px] overflow-y-auto pr-1">
+            <!-- Rellenado dinámicamente -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 4: EDITOR DE CARTA («Escribir una carta») + VISTA PREVIA EN VIVO  -->
+    <!-- ===================================================================== -->
+    <section id="view-compose" class="view-section hidden">
+      <div class="flex items-center justify-between gap-4 mb-6">
+        <button id="btn-back-from-compose" class="inline-flex items-center gap-1.5 text-sm text-inkMuted hover:text-ink transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+          </svg>
+          <span>Volver</span>
+        </button>
+        <span class="text-xs text-inkMuted bg-white/80 px-3.5 py-1.5 rounded-full border border-goldSoft">
+          Destinataria: <strong class="text-ink">Marzel Aranguren (@marze)</strong>
+        </span>
+      </div>
+
+      <!-- Encabezado exacto solicitado -->
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <h2 class="font-serifEditorial font-bold text-3xl sm:text-5xl text-ink leading-tight">
+          Dile un mensaje de agradecimiento por algo que hizo por ti
+        </h2>
+        <p class="text-sm sm:text-base text-inkMuted mt-2">
+          Personaliza cada detalle y observa cómo se ve tu carta en tiempo real antes de enviarla.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Columna izquierda: Formulario y opciones de personalización -->
+        <form id="compose-form" class="lg:col-span-6 bg-white/95 border border-goldSoft rounded-3xl p-6 sm:p-7 shadow-card space-y-5">
+          <div>
+            <label for="letter-what-marzel-did" class="block text-sm font-semibold text-ink mb-1.5">
+              ¿Qué hizo Marzel por ti? <span class="text-gold">*</span>
+            </label>
+            <input id="letter-what-marzel-did" type="text" required maxlength="140"
+              placeholder="Ej. Me escuchó cuando más lo necesitaba y me dio ánimo..."
+              class="w-full px-4 py-3 rounded-xl bg-cream/60 border border-goldSoft focus:bg-white focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20 text-sm text-ink transition" />
+          </div>
+
+          <div>
+            <label for="letter-message" class="block text-sm font-semibold text-ink mb-1.5">
+              Tu mensaje de agradecimiento <span class="text-gold">*</span>
+            </label>
+            <textarea id="letter-message" rows="5" required maxlength="1500"
+              placeholder="Escribe aquí lo que sientes y por qué quieres agradecérselo..."
+              class="w-full px-4 py-3 rounded-xl bg-cream/60 border border-goldSoft focus:bg-white focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20 text-sm text-ink leading-relaxed transition"></textarea>
+          </div>
+
+          <div>
+            <label for="letter-signature" class="block text-sm font-semibold text-ink mb-1.5">
+              Firma (opcional)
+            </label>
+            <input id="letter-signature" type="text" maxlength="50"
+              placeholder="Por defecto tu nombre de usuario, o déjalo como Anónimo"
+              class="w-full px-4 py-3 rounded-xl bg-cream/60 border border-goldSoft focus:bg-white focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20 text-sm text-ink transition" />
+          </div>
+
+          <!-- Personalización: Colores de papel -->
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wider text-inkMuted mb-2">Color de papel</span>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <button type="button" data-paper="paper-cream" class="paper-option px-3 py-2.5 rounded-xl border-2 border-gold bg-cream text-xs font-medium text-ink flex items-center gap-2 transition">
+                <span class="w-4 h-4 rounded-full bg-[#FAF4E8] border border-gold/50"></span>
+                <span>Crema</span>
+              </button>
+              <button type="button" data-paper="paper-rose" class="paper-option px-3 py-2.5 rounded-xl border border-goldSoft bg-rosePastel text-xs font-medium text-ink flex items-center gap-2 transition">
+                <span class="w-4 h-4 rounded-full bg-[#F9E6EA] border border-rose-300"></span>
+                <span>Rosa pastel</span>
+              </button>
+              <button type="button" data-paper="paper-lavender" class="paper-option px-3 py-2.5 rounded-xl border border-goldSoft bg-lavenderPastel text-xs font-medium text-ink flex items-center gap-2 transition">
+                <span class="w-4 h-4 rounded-full bg-[#EFEAF8] border border-purple-300"></span>
+                <span>Lavanda</span>
+              </button>
+              <button type="button" data-paper="paper-peach" class="paper-option px-3 py-2.5 rounded-xl border border-goldSoft bg-peachPastel text-xs font-medium text-ink flex items-center gap-2 transition">
+                <span class="w-4 h-4 rounded-full bg-[#FDECE0] border border-orange-300"></span>
+                <span>Durazno</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Personalización: Estilos de letra -->
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wider text-inkMuted mb-2">Estilo de letra</span>
+            <div class="grid grid-cols-3 gap-2.5">
+              <button type="button" data-font="font-serifEditorial" class="font-option px-3 py-2.5 rounded-xl border-2 border-gold bg-creamDark/60 text-ink font-serifEditorial text-base font-semibold transition">
+                Editorial
+              </button>
+              <button type="button" data-font="font-scriptWarm" class="font-option px-3 py-2.5 rounded-xl border border-goldSoft bg-white text-ink font-scriptWarm text-lg transition">
+                Cursiva cálida
+              </button>
+              <button type="button" data-font="font-sansClean" class="font-option px-3 py-2.5 rounded-xl border border-goldSoft bg-white text-ink font-sansClean text-xs font-semibold transition">
+                Limpia
+              </button>
+            </div>
+          </div>
+
+          <!-- Personalización: Adornos -->
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wider text-inkMuted mb-2">Adorno de la carta</span>
+            <div class="grid grid-cols-3 gap-2.5">
+              <button type="button" data-ornament="gold-border" class="ornament-option px-3 py-2 rounded-xl border-2 border-gold bg-creamDark/60 text-xs font-medium text-ink transition">
+                ✦ Borde dorado
+              </button>
+              <button type="button" data-ornament="floral-corner" class="ornament-option px-3 py-2 rounded-xl border border-goldSoft bg-white text-xs font-medium text-ink transition">
+                🌿 Esquina floral
+              </button>
+              <button type="button" data-ornament="wax-seal" class="ornament-option px-3 py-2 rounded-xl border border-goldSoft bg-white text-xs font-medium text-ink transition">
+                💌 Sello dorado
+              </button>
+            </div>
+          </div>
+
+          <!-- Selector rápido de emojis -->
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wider text-inkMuted mb-2">Añadir emoji al mensaje</span>
+            <div class="flex flex-wrap gap-1.5" id="emoji-picker">
+              <!-- Se genera con JS -->
+            </div>
+          </div>
+
+          <button id="btn-send-letter" type="submit"
+            class="w-full py-4 rounded-2xl bg-gradient-to-r from-gold to-goldBright text-white font-semibold text-base shadow-card hover:brightness-105 active:scale-[0.99] transition flex items-center justify-center gap-2.5">
+            <span>Enviar carta</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+            </svg>
+          </button>
+        </form>
+
+        <!-- Columna derecha: Vista previa en vivo -->
+        <div class="lg:col-span-6 lg:sticky lg:top-24">
+          <div class="flex items-center justify-between mb-2.5 px-1">
+            <span class="text-xs font-semibold uppercase tracking-wider text-inkMuted">Vista previa antes de enviar</span>
+            <span class="text-xs text-gold font-medium">✦ En vivo</span>
+          </div>
+
+          <div id="live-preview-card" class="paper-cream ornament-gold-border relative rounded-3xl border p-7 sm:p-9 shadow-card min-h-[380px] flex flex-col justify-between transition-all duration-300">
+            <!-- Adorno esquina floral o sello según selección -->
+            <div id="preview-ornament-badge" class="absolute top-4 right-5 text-lg select-none">✦</div>
+
+            <div>
+              <p class="text-xs uppercase tracking-widest text-inkMuted mb-3">Para Marzel Aranguren</p>
+              <div class="mb-4 px-3.5 py-2 rounded-xl bg-white/60 border border-gold/25">
+                <span class="block text-[11px] uppercase tracking-wider text-inkMuted font-semibold">Por haber hecho:</span>
+                <p id="preview-did" class="text-sm font-medium text-ink mt-0.5 italic">
+                  “Un gesto o momento especial que quieres agradecer...”
+                </p>
+              </div>
+
+              <div id="preview-body" class="font-serifEditorial text-xl sm:text-2xl text-ink leading-relaxed whitespace-pre-line break-words">
+                Escribe tu mensaje de agradecimiento aquí para ver cómo cobra vida...
+              </div>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-gold/25 flex items-end justify-between gap-4">
+              <div>
+                <span class="block text-[11px] text-inkMuted">Con cariño,</span>
+                <span id="preview-signature" class="font-scriptWarm text-2xl text-ink">Tu nombre</span>
+              </div>
+              <span id="preview-seal" class="text-xs px-3 py-1 rounded-full bg-white/75 border border-gold/30 text-inkMuted">
+                ✧ Carta de gratitud
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 5: PANTALLA ESPECIAL DE CONFIRMACIÓN TRAS ENVIAR CARTA           -->
+    <!-- ===================================================================== -->
+    <section id="view-sent-confirmation" class="view-section hidden">
+      <div class="max-w-xl mx-auto text-center py-10">
+        <!-- Sobre animado viajando -->
+        <div id="flying-envelope-stage" class="relative h-36 flex items-center justify-center mb-4">
+          <div id="flying-envelope" class="animate-fly-envelope w-24 h-16 rounded-2xl bg-gradient-to-br from-rosePastel to-peachPastel border-2 border-gold shadow-card flex items-center justify-center relative">
+            <span class="text-2xl">💌</span>
+            <span class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-gold text-white text-xs flex items-center justify-center shadow">✦</span>
+          </div>
+        </div>
+
+        <div class="bg-white/95 border border-goldSoft rounded-3xl p-8 sm:p-10 shadow-card animate-sparkle-pop">
+          <div class="w-14 h-14 mx-auto rounded-full bg-mintPastel border border-emerald-300/60 flex items-center justify-center text-2xl mb-4">
+            ✨
+          </div>
+
+          <!-- Mensaje especial solicitado -->
+          <h2 class="font-serifEditorial font-bold text-3xl sm:text-4xl text-ink leading-snug mb-3">
+            Gracias por tomarte el tiempo de escribir algo bonito
+          </h2>
+
+          <p class="text-sm sm:text-base text-inkMuted leading-relaxed mb-7">
+            Tu carta ya ha viajado hasta el buzón de <strong class="text-ink">Marzel Aranguren</strong> y quedará guardada de forma segura.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button id="btn-write-another"
+              class="w-full sm:w-auto px-6 py-3 rounded-full bg-gradient-to-r from-gold to-goldBright text-white font-semibold text-sm shadow-soft hover:brightness-105 transition">
+              Escribir otra carta
+            </button>
+            <button id="btn-back-dashboard-after-send"
+              class="w-full sm:w-auto px-6 py-3 rounded-full bg-creamDark hover:bg-goldSoft/60 text-ink font-semibold text-sm border border-goldSoft transition">
+              Ir a mi panel
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 6: BUZÓN PRIVADO (DE MARZEL O DEL USUARIO AUTENTICADO)         -->
+    <!-- ===================================================================== -->
+    <section id="view-mailbox" class="view-section hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+        <div>
+          <button id="btn-back-from-mailbox" class="inline-flex items-center gap-1.5 text-sm text-inkMuted hover:text-ink mb-2 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+            <span>Volver al panel</span>
+          </button>
+          <h2 id="mailbox-heading" class="font-serifEditorial font-bold text-3xl sm:text-4xl text-ink">
+            Buzón de cartas recibidas
+          </h2>
+          <p id="mailbox-subheading" class="text-sm text-inkMuted mt-0.5">
+            Solo visible para el destinatario autenticado de estas cartas.
+          </p>
+        </div>
+
+        <!-- Filtros y orden -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl bg-white border border-goldSoft p-1 shadow-soft">
+            <button id="filter-all" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-gold text-white transition">
+              Todas
+            </button>
+            <button id="filter-favorites" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-inkMuted hover:text-ink transition">
+              ★ Favoritas
+            </button>
+          </div>
+
+          <select id="sort-letters"
+            class="px-3.5 py-2 rounded-xl bg-white border border-goldSoft text-xs font-medium text-ink shadow-soft focus:outline-none focus:border-gold">
+            <option value="newest">Más recientes primero</option>
+            <option value="oldest">Más antiguas primero</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Banner especial cuando Marzel recibe su primera carta -->
+      <div id="first-letter-celebration" class="hidden mb-6 p-5 rounded-2xl bg-gradient-to-r from-rosePastel via-creamDark to-lavenderPastel border border-gold/50 shadow-soft animate-sparkle-pop flex items-center gap-4">
+        <div class="text-3xl">🎉</div>
+        <div>
+          <h3 class="font-serifEditorial font-bold text-xl text-ink">
+            ¡Ha llegado tu primera carta, Marzel!
+          </h3>
+          <p class="text-xs sm:text-sm text-inkMuted">
+            Alguien se tomó el tiempo de agradecerte de corazón. Ábrela para desplegarla y leer cada palabra.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <!-- Lista de cartas -->
+        <div id="mailbox-letters-list" class="lg:col-span-5 space-y-3 max-h-[640px] overflow-y-auto pr-1">
+          <!-- Rellenado dinámicamente -->
+        </div>
+
+        <!-- Visor de carta desplegada como carta física -->
+        <div id="mailbox-reader-pane" class="lg:col-span-7">
+          <div class="bg-white/80 border border-dashed border-gold/50 rounded-3xl p-10 text-center text-inkMuted">
+            <div class="text-3xl mb-2">✉️</div>
+            <p class="font-serifEditorial text-xl text-ink">Selecciona una carta para abrirla</p>
+            <p class="text-xs mt-1">Se desplegará suavemente con su estilo de papel, adornos y opciones para responder o guardar en favoritas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- APARTADO FLOTANTE «Cartas recibidas» (ESQUINA INFERIOR DERECHA)      -->
+  <!-- ===================================================================== -->
+  <div id="floating-mailbox-widget" class="fixed bottom-5 right-5 z-40 hidden">
+    <button id="floating-mailbox-btn" type="button"
+      class="group relative flex items-center gap-3 px-4 py-3 rounded-full bg-white/95 hover:bg-creamDark border-2 border-gold/60 shadow-card transition-all duration-300 hover:-translate-y-0.5">
+      <span class="w-10 h-10 rounded-full bg-gradient-to-br from-rosePastel to-peachPastel border border-gold/40 flex items-center justify-center text-xl animate-gentle-float">
+        ✉️
+      </span>
+      <div class="text-left pr-1">
+        <span class="block text-xs font-bold text-ink leading-tight">Cartas recibidas</span>
+        <span id="floating-mailbox-sub" class="block text-[11px] text-inkMuted">Toca para abrir</span>
+      </div>
+      <span id="floating-unread-badge"
+        class="min-w-[24px] h-6 px-2 rounded-full bg-gold text-white text-xs font-bold flex items-center justify-center shadow-sm">
+        0
+      </span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE CONFIGURACIÓN DE FIREBASE (PERSISTENCIA REAL EN LA NUBE)     -->
+  <!-- ===================================================================== -->
+  <div id="firebase-modal" class="fixed inset-0 z-50 hidden bg-ink/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-cream border border-goldSoft rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-card max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-gold">Persistencia Real en la Nube</span>
+          <h3 class="font-serifEditorial font-bold text-2xl sm:text-3xl text-ink">Configurar Firebase (Auth + Firestore)</h3>
+        </div>
+        <button id="close-firebase-modal" class="w-8 h-8 rounded-full bg-white border border-goldSoft text-inkMuted hover:text-ink flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+
+      <p class="text-sm text-inkMuted leading-relaxed mb-4">
+        Por defecto, la app funciona de forma interactiva en memoria para que puedas probarla de inmediato sin bloqueos. Para guardar usuarios y cartas de forma permanente en la nube y sincronizar entre dispositivos en tiempo real:
+      </p>
+
+      <ol class="list-decimal list-inside text-xs sm:text-sm text-ink space-y-1.5 bg-white/80 p-4 rounded-2xl border border-goldSoft mb-5">
+        <li>Crea un proyecto en <strong>console.firebase.google.com</strong>.</li>
+        <li>Activa <strong>Authentication → Correo electrónico / contraseña</strong> (la app asocia cada nombre de usuario único con su correo interno <code>usuario@marzel.app</code> para evitar suplantaciones).</li>
+        <li>Crea una base de datos <strong>Firestore Database</strong> en modo de prueba o con reglas que permitan leer/escribir documentos autenticados.</li>
+        <li>Copia tu objeto <code>firebaseConfig</code> y pégalo abajo.</li>
+      </ol>
+
+      <label for="firebase-config-input" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
+        Pega aquí tu firebaseConfig (JSON o bloque JS)
+      </label>
+      <textarea id="firebase-config-input" rows="7"
+        placeholder='{
+  "apiKey": "AIza...",
+  "authDomain": "tu-proyecto.firebaseapp.com",
+  "projectId": "tu-proyecto",
+  "storageBucket": "tu-proyecto.appspot.com",
+  "messagingSenderId": "123456789",
+  "appId": "1:123456789:web:abcdef"
+}'
+        class="w-full p-3.5 rounded-2xl bg-white border border-goldSoft font-mono text-xs text-ink focus:outline-none focus:border-gold mb-4"></textarea>
+
+      <div id="firebase-modal-feedback" class="hidden mb-4 p-3 rounded-xl text-xs font-medium"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button id="btn-reset-memory-mode" type="button"
+          class="px-4 py-2.5 rounded-xl bg-creamDark hover:bg-goldSoft/60 text-ink text-xs font-semibold border border-goldSoft transition">
+          Usar modo local en memoria
+        </button>
+        <div class="flex items-center gap-2.5">
+          <button id="btn-cancel-firebase" type="button"
+            class="px-4 py-2.5 rounded-xl bg-white text-inkMuted hover:text-ink text-xs font-semibold border border-goldSoft transition">
+            Cancelar
+          </button>
+          <button id="btn-save-firebase-config" type="button"
+            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold to-goldBright text-white text-xs font-semibold shadow-soft hover:brightness-105 transition">
+            Conectar Firebase
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA DE APLICACIÓN: ESTADO, AUTENTICACIÓN ANTI-SUPLANTACIÓN,        -->
+  <!-- EDITOR EN VIVO, ANIMACIÓN DE SOBRE, BUZÓN Y SINCRONIZACIÓN REALTIME  -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // -----------------------------------------------------------------------
+    // 1. ESTADO DE LA APLICACIÓN Y CANAL EN TIEMPO REAL
+    // -----------------------------------------------------------------------
+    const MEMORY_STORAGE_KEY = 'un_mensaje_para_marzel_memory_v1';
+    const FB_CONFIG_KEY = 'un_mensaje_para_marzel_fb_config_v1';
+    const REALTIME_CHANNEL_NAME = 'un_mensaje_para_marzel_rt_channel';
+
+    const state = {
+      mode: 'memory', // 'memory' | 'firebase'
+      fbApp: null,
+      fbAuth: null,
+      fbDb: null,
+      currentUser: null, // { username, uid, role }
+      authTab: 'login', // 'login' | 'register'
+      currentView: 'landing', // 'landing' | 'auth' | 'dashboard' | 'compose' | 'sent-confirmation' | 'mailbox'
+      previousView: 'dashboard',
+      letters: [], // Cartas visibles para el usuario / estadísticas
+      allMarzelLetters: [], // Para contadores y sincronización cuando marze está conectada
+      usersRegistry: {}, // username -> { username, createdAt, isMarze }
+      selectedLetterId: null,
+      mailboxFilter: 'all', // 'all' | 'favorites'
+      mailboxSort: 'newest', // 'newest' | 'oldest'
+      celebratedFirstLetter: false,
+      compose: {
+        paper: 'paper-cream',
+        font: 'font-serifEditorial',
+        ornament: 'gold-border',
+        whatMarzelDid: '',
+        message: '',
+        signature: ''
+      },
+      unsubscribers: []
+    };
+
+    const rtChannel = ('BroadcastChannel' in window) ? new BroadcastChannel(REALTIME_CHANNEL_NAME) : null;
+
+    // Cargar estado inicial en memoria si existe
+    function loadMemoryStore() {
+      try {
+        const raw = sessionStorage.getItem(MEMORY_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            users: parsed.users || {},
+            letters: parsed.letters || []
+          };
+        }
+      } catch (err) {
+        console.warn('Error leyendo memoria de sesión:', err);
+      }
+      return { users: {}, letters: [] };
+    }
+
+    function saveMemoryStore(store) {
+      try {
+        sessionStorage.setItem(MEMORY_STORAGE_KEY, JSON.stringify(store));
+      } catch (err) {
+        console.warn('Error guardando memoria de sesión:', err);
+      }
+    }
+
+    function broadcastRealtimeEvent(type, payload = {}) {
+      if (rtChannel) {
+        rtChannel.postMessage({ type, payload, ts: Date.now() });
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. UTILIDADES DE FORMATO, SEGURIDAD DE NOMBRES Y NOTIFICACIONES
+    // -----------------------------------------------------------------------
+    function normalizeUsername(raw) {
+      return (raw || '').trim().toLowerCase().replace(/\s+/g, '');
+    }
+
+    function isValidUsername(u) {
+      return /^[a-z0-9_-]{3,24}$/.test(u);
+    }
+
+    function usernameToSyntheticEmail(username) {
+      return `${username}@mensajeparamarzel.local`;
+    }
+
+    function escapeHTML(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatDate(ts) {
+      if (!ts) return 'Hace un momento';
+      const date = ts?.toDate ? ts.toDate() : new Date(ts);
+      if (isNaN(date.getTime())) return 'Hace un momento';
+      return new Intl.DateTimeFormat('es-ES', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      }).format(date);
+    }
+
+    function showToast(title, body, icon = '💌') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-white/95 border border-gold/50 rounded-2xl p-3.5 shadow-card flex items-start gap-3 animate-sparkle-pop';
+      toast.innerHTML = `
+        <span class="text-xl leading-none mt-0.5">${icon}</span>
+        <div class="flex-1 min-w-0">
+          <p class="text-xs font-bold text-ink">${escapeHTML(title)}</p>
+          <p class="text-xs text-inkMuted mt-0.5 line-clamp-2">${escapeHTML(body)}</p>
+        </div>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 4200);
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. NAVEGACIÓN ENTRE VISTAS Y ACTUALIZACIÓN DE INTERFAZ
+    // -----------------------------------------------------------------------
+    function navigateTo(viewName) {
+      state.previousView = state.currentView;
+      state.currentView = viewName;
+
+      document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAllUI();
+    }
+
+    function clearSubscriptions() {
+      state.unsubscribers.forEach(unsub => {
+        try { unsub(); } catch (_) {}
+      });
+      state.unsubscribers = [];
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. INICIALIZACIÓN DE FIREBASE (SI HAY CONFIGURACIÓN VÁLIDA)
+    // -----------------------------------------------------------------------
+    function parseFirebaseConfig(rawText) {
+      const trimmed = rawText.trim();
+      if (!trimmed) throw new Error('La configuración está vacía.');
+
+      // Permite pegar tanto JSON puro como "const firebaseConfig = { ... };"
+      let jsonCandidate = trimmed;
+      const eqIndex = trimmed.indexOf('{');
+      const lastBrace = trimmed.lastIndexOf('}');
+      if (eqIndex !== -1 && lastBrace !== -1 && lastBrace > eqIndex) {
+        jsonCandidate = trimmed.slice(eqIndex, lastBrace + 1)
+          .replace(/(\w+)\s*:/g, '"$1":')
+          .replace(/'/g, '"')
+          .replace(/,\s*}/g, '}');
+      }
+      const parsed = JSON.parse(jsonCandidate);
+      if (!parsed.apiKey || !parsed.projectId) {
+        throw new Error('Faltan campos esenciales como apiKey o projectId.');
+      }
+      return parsed;
+    }
+
+    async function setupFirebaseWithConfig(configObj, persist = true) {
+      clearSubscriptions();
+      const appName = 'marzel-app-' + configObj.projectId;
+      const existing = getApps().find(a => a.name === appName);
+      const app = existing || initializeApp(configObj, appName);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      state.mode = 'firebase';
+      state.fbApp = app;
+      state.fbAuth = auth;
+      state.fbDb = db;
+
+      if (persist) {
+        sessionStorage.setItem(FB_CONFIG_KEY, JSON.stringify(configObj));
+      }
+
+      updateBackendBadge();
+      attachFirebaseListeners();
+    }
+
+    function switchToMemoryMode() {
+      clearSubscriptions();
+      sessionStorage.removeItem(FB_CONFIG_KEY);
+      state.mode = 'memory';
+      state.fbApp = null;
+      state.fbAuth = null;
+      state.fbDb = null;
+      state.currentUser = null;
+      updateBackendBadge();
+      refreshMemoryData();
+      renderAllUI();
+    }
+
+    function updateBackendBadge() {
+      const badge = document.getElementById('backend-status-badge');
+      if (state.mode === 'firebase') {
+        badge.innerHTML = `
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          Firebase Auth + Firestore conectado en tiempo real
+        `;
+      } else {
+        badge.innerHTML = `
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+          Modo local en memoria (configurable con Firebase)
+        `;
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. SINCRONIZACIÓN EN TIEMPO REAL (FIRESTORE onSnapshot + BROADCAST)
+    // -----------------------------------------------------------------------
+    function refreshMemoryData() {
+      const store = loadMemoryStore();
+      state.usersRegistry = store.users || {};
+      const allLetters = store.letters || [];
+
+      // Cartas dirigidas a 'marze'
+      state.allMarzelLetters = allLetters.filter(l => l.recipient === 'marze');
+
+      if (!state.currentUser) {
+        state.letters = [];
+      } else if (state.currentUser.username === 'marze') {
+        // Marze solo ve cartas dirigidas a ella
+        state.letters = allLetters.filter(l => l.recipient === 'marze');
+      } else {
+        // Otro usuario ve las cartas que envió o respuestas dirigidas específicamente a él
+        state.letters = allLetters.filter(
+          l => l.senderUsername === state.currentUser.username || l.recipient === state.currentUser.username
+        );
+      }
+    }
+
+    function attachFirebaseListeners() {
+      if (state.mode !== 'firebase' || !state.fbDb || !state.fbAuth) return;
+
+      // Escuchar cambios de autenticación real en Firebase Auth
+      const unsubAuth = onAuthStateChanged(state.fbAuth, async (fbUser) => {
+        if (fbUser && fbUser.email) {
+          const username = fbUser.email.split('@')[0].toLowerCase();
+          try {
+            const profileSnap = await getDoc(doc(state.fbDb, 'users', username));
+            const profileData = profileSnap.exists() ? profileSnap.data() : {};
+            state.currentUser = {
+              username,
+              uid: fbUser.uid,
+              isMarze: username === 'marze' || Boolean(profileData.isMarze)
+            };
+          } catch (_) {
+            state.currentUser = {
+              username,
+              uid: fbUser.uid,
+              isMarze: username === 'marze'
+            };
+          }
+        } else {
+          state.currentUser = null;
+        }
+        renderAllUI();
+      });
+      state.unsubscribers.push(unsubAuth);
+
+      // Escuchar cartas en tiempo real desde Firestore
+      let prevMarzelCount = state.allMarzelLetters.length;
+      const unsubLetters = onSnapshot(collection(state.fbDb, 'letters'), (snap) => {
+        const docs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const marzelLetters = docs.filter(l => l.recipient === 'marze');
+
+        // Notificación discreta si llega una nueva carta para marze mientras está conectada
+        if (state.currentUser?.username === 'marze' && marzelLetters.length > prevMarzelCount) {
+          const newest = [...marzelLetters].sort((a, b) => getTimeValue(b.createdAt) - getTimeValue(a.createdAt))[0];
+          if (newest && !newest.read) {
+            showToast(
+              '¡Nueva carta para ti, Marzel!',
+              `De ${newest.signature || newest.senderUsername || 'alguien especial'}: "${newest.whatMarzelDid || newest.message}"`,
+              '💌'
+            );
+          }
+        }
+        prevMarzelCount = marzelLetters.length;
+        state.allMarzelLetters = marzelLetters;
+
+        if (!state.currentUser) {
+          state.letters = [];
+        } else if (state.currentUser.username === 'marze') {
+          state.letters = marzelLetters;
+        } else {
+          state.letters = docs.filter(
+            l => l.senderUsername === state.currentUser.username || l.recipient === state.currentUser.username
+          );
+        }
+        renderAllUI();
+      }, (err) => {
+        console.error('Error en onSnapshot de cartas:', err);
+        showToast('Aviso de conexión', 'No se pudieron sincronizar las cartas en tiempo real.', '⚠️');
+      });
+      state.unsubscribers.push(unsubLetters);
+
+      // Escuchar registro de usuarios para validar si 'marze' ya existe
+      const unsubUsers = onSnapshot(collection(state.fbDb, 'users'), (snap) => {
+        const map = {};
+        snap.docs.forEach(d => {
+          map[d.id.toLowerCase()] = d.data();
+        });
+        state.usersRegistry = map;
+        updateMarzeNotice();
+      }, (err) => {
+        console.warn('Error escuchando usuarios:', err);
+      });
+      state.unsubscribers.push(unsubUsers);
+    }
+
+    function getTimeValue(ts) {
+      if (!ts) return 0;
+      if (ts.toDate) return ts.toDate().getTime();
+      const t = new Date(ts).getTime();
+      return isNaN(t) ? 0 : t;
+    }
+
+    // Escuchar eventos de otras pestañas o ventanas en modo local
+    if (rtChannel) {
+      rtChannel.onmessage = (event) => {
+        if (state.mode !== 'memory') return;
+        const { type, payload } = event.data || {};
+        const prevCount = state.allMarzelLetters.length;
+        refreshMemoryData();
+
+        if (type === 'LETTER_SENT' && state.currentUser?.username === 'marze') {
+          if (state.allMarzelLetters.length > prevCount) {
+            showToast(
+              '¡Nueva carta recibida en tiempo real!',
+              `De ${payload?.signature || payload?.senderUsername || 'alguien especial'}: "${payload?.whatMarzelDid || ''}"`,
+              '💌'
+            );
+          }
+        } else if (type === 'LETTER_REPLIED' && state.currentUser && payload?.targetSender === state.currentUser.username) {
+          showToast(
+            'Marzel ha respondido a tu carta',
+            'Puedes ver su respuesta en tu panel.',
+            '✨'
+          );
+        }
+        renderAllUI();
+      };
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. AUTENTICACIÓN Y PREVENCIÓN DE SUPLANTACIÓN DE «marze»
+    // -----------------------------------------------------------------------
+    async function checkUsernameExists(username) {
+      if (state.mode === 'firebase' && state.fbDb) {
+        const snap = await getDoc(doc(state.fbDb, 'users', username));
+        return snap.exists();
+      }
+      const store = loadMemoryStore();
+      return Boolean(store.users && store.users[username]);
+    }
+
+    async function handleRegisterUser(username, password) {
+      const exists = await checkUsernameExists(username);
+      if (exists) {
+        if (username === 'marze') {
+          throw new Error('El nombre «marze» ya está registrado y protegido. Inicia sesión con su contraseña.');
+        }
+        throw new Error(`El nombre de usuario «${username}» ya está en uso. Elige otro.`);
+      }
+
+      if (state.mode === 'firebase' && state.fbAuth && state.fbDb) {
+        const cred = await createUserWithEmailAndPassword(state.fbAuth, usernameToSyntheticEmail(username), password);
+        await setDoc(doc(state.fbDb, 'users', username), {
+          username,
+          uid: cred.user.uid,
+          isMarze: username === 'marze',
+          createdAt: serverTimestamp()
+        });
+        state.currentUser = {
+          username,
+          uid: cred.user.uid,
+          isMarze: username === 'marze'
+        };
+      } else {
+        const store = loadMemoryStore();
+        // Guardamos un hash ligero simple para validar contraseña en sesión local
+        const passHash = btoa(unescape(encodeURIComponent(password)));
+        store.users[username] = {
+          username,
+          uid: 'local_' + username + '_' + Date.now(),
+          passHash,
+          isMarze: username === 'marze',
+          createdAt: new Date().toISOString()
+        };
+        saveMemoryStore(store);
+        refreshMemoryData();
+        state.currentUser = {
+          username,
+          uid: store.users[username].uid,
+          isMarze: username === 'marze'
+        };
+      }
+    }
+
+    async function handleLoginUser(username, password) {
+      if (state.mode === 'firebase' && state.fbAuth) {
+        try {
+          const cred = await signInWithEmailAndPassword(state.fbAuth, usernameToSyntheticEmail(username), password);
+          state.currentUser = {
+            username,
+            uid: cred.user.uid,
+            isMarze: username === 'marze'
+          };
+        } catch (err) {
+          if (username === 'marze') {
+            throw new Error('No se pudo iniciar sesión como «marze». Verifica la contraseña o regístrala si aún no existe.');
+          }
+          throw new Error('Usuario o contraseña incorrectos.');
+        }
+      } else {
+        const store = loadMemoryStore();
+        const userRecord = store.users[username];
+        if (!userRecord) {
+          if (username === 'marze') {
+            throw new Error('La cuenta «marze» aún no ha sido creada. Cambia a la pestaña «Registrarse» para reclamarla con contraseña.');
+          }
+          throw new Error('Ese nombre de usuario no existe. Regístrate primero.');
+        }
+        const passHash = btoa(unescape(encodeURIComponent(password)));
+        if (userRecord.passHash !== passHash) {
+          throw new Error('Contraseña incorrecta. No es posible ingresar sin la contraseña válida.');
+        }
+        refreshMemoryData();
+        state.currentUser = {
+          username: userRecord.username,
+          uid: userRecord.uid,
+          isMarze: userRecord.username === 'marze'
+        };
+      }
+    }
+
+    async function handleLogout() {
+      if (state.mode === 'firebase' && state.fbAuth) {
+        await signOut(state.fbAuth);
+      }
+      state.currentUser = null;
+      state.selectedLetterId = null;
+      refreshMemoryData();
+      navigateTo('landing');
+      showToast('Sesión cerrada', 'Has salido de tu cuenta de forma segura.', '👋');
+    }
+
+    function updateMarzeNotice() {
+      const notice = document.getElementById('marze-protection-notice');
+      const rawVal = document.getElementById('auth-username').value;
+      const u = normalizeUsername(rawVal);
+
+      if (u === 'marze') {
+        const marzeExists = Boolean(state.usersRegistry['marze']);
+        notice.classList.remove('hidden');
+        if (marzeExists) {
+          notice.innerHTML = `
+            <strong>Cuenta «marze» protegida:</strong> Ya existe una cuenta registrada para <em>marze</em>. Solo podrás acceder iniciando sesión con su contraseña real.
+          `;
+        } else {
+          notice.innerHTML = `
+            <strong>Destinataria principal «marze»:</strong> Este nombre aún no está registrado. Si te registras ahora como <em>marze</em> con contraseña, quedará protegida como destinataria principal de las cartas.
+          `;
+        }
+      } else {
+        notice.classList.add('hidden');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. CREAR Y ENVIAR CARTAS + RESPONDER / FAVORITAS / ELIMINAR
+    // -----------------------------------------------------------------------
+    async function sendLetterToMarzel(payload) {
+      const senderUsername = state.currentUser ? state.currentUser.username : 'invitado';
+      const finalSignature = (payload.signature || '').trim() || (state.currentUser ? state.currentUser.username : 'Anónimo');
+
+      const letterDoc = {
+        recipient: 'marze',
+        senderUsername,
+        signature: finalSignature,
+        whatMarzelDid: payload.whatMarzelDid.trim(),
+        message: payload.message.trim(),
+        paper: payload.paper,
+        font: payload.font,
+        ornament: payload.ornament,
+        read: false,
+        favorite: false,
+        replyText: '',
+        repliedAt: null,
+        createdAt: state.mode === 'firebase' ? serverTimestamp() : new Date().toISOString()
+      };
+
+      if (state.mode === 'firebase' && state.fbDb) {
+        await addDoc(collection(state.fbDb, 'letters'), letterDoc);
+      } else {
+        const store = loadMemoryStore();
+        const newLetter = {
+          id: 'letter_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          ...letterDoc,
+          createdAt: new Date().toISOString()
+        };
+        store.letters.push(newLetter);
+        saveMemoryStore(store);
+        refreshMemoryData();
+        broadcastRealtimeEvent('LETTER_SENT', {
+          signature: finalSignature,
+          senderUsername,
+          whatMarzelDid: letterDoc.whatMarzelDid
+        });
+      }
+    }
+
+    async function markLetterAsRead(letterId) {
+      const letter = state.letters.find(l => l.id === letterId) || state.allMarzelLetters.find(l => l.id === letterId);
+      if (!letter || letter.read) return;
+
+      // Seguridad: solo el destinatario de la carta puede marcarla como leída
+      if (!state.currentUser || letter.recipient !== state.currentUser.username) return;
+
+      if (state.mode === 'firebase' && state.fbDb) {
+        await updateDoc(doc(state.fbDb, 'letters', letterId), { read: true });
+      } else {
+        const store = loadMemoryStore();
+        const item = store.letters.find(l => l.id === letterId);
+        if (item) {
+          item.read = true;
+          saveMemoryStore(store);
+          refreshMemoryData();
+          broadcastRealtimeEvent('LETTER_READ', { letterId });
+          renderAllUI();
+        }
+      }
+    }
+
+    async function toggleFavoriteLetter(letterId) {
+      const letter = state.letters.find(l => l.id === letterId);
+      if (!letter) return;
+      const nextFav = !letter.favorite;
+
+      if (state.mode === 'firebase' && state.fbDb) {
+        await updateDoc(doc(state.fbDb, 'letters', letterId), { favorite: nextFav });
+      } else {
+        const store = loadMemoryStore();
+        const item = store.letters.find(l => l.id === letterId);
+        if (item) {
+          item.favorite = nextFav;
+          saveMemoryStore(store);
+          refreshMemoryData();
+          renderAllUI();
+        }
+      }
+      showToast(nextFav ? 'Añadida a favoritas' : 'Quitada de favoritas', '', nextFav ? '★' : '☆');
+    }
+
+    async function deleteLetterById(letterId) {
+      const letter = state.letters.find(l => l.id === letterId);
+      if (!letter) return;
+
+      if (state.mode === 'firebase' && state.fbDb) {
+        await deleteDoc(doc(state.fbDb, 'letters', letterId));
+      } else {
+        const store = loadMemoryStore();
+        store.letters = store.letters.filter(l => l.id !== letterId);
+        saveMemoryStore(store);
+        refreshMemoryData();
+        broadcastRealtimeEvent('LETTER_DELETED', { letterId });
+      }
+
+      if (state.selectedLetterId === letterId) {
+        state.selectedLetterId = null;
+      }
+      renderAllUI();
+      showToast('Carta eliminada', 'La carta se ha eliminado del buzón.', '🗑️');
+    }
+
+    async function replyToLetter(letterId, replyText) {
+      const trimmed = (replyText || '').trim();
+      if (!trimmed) return;
+
+      const letter = state.letters.find(l => l.id === letterId);
+      if (!letter) return;
+
+      if (state.mode === 'firebase' && state.fbDb) {
+        await updateDoc(doc(state.fbDb, 'letters', letterId), {
+          replyText: trimmed,
+          repliedAt: serverTimestamp()
+        });
+      } else {
+        const store = loadMemoryStore();
+        const item = store.letters.find(l => l.id === letterId);
+        if (item) {
+          item.replyText = trimmed;
+          item.repliedAt = new Date().toISOString();
+          saveMemoryStore(store);
+          refreshMemoryData();
+          broadcastRealtimeEvent('LETTER_REPLIED', {
+            letterId,
+            targetSender: item.senderUsername
+          });
+          renderAllUI();
+        }
+      }
+      showToast('Respuesta enviada', `Tu respuesta quedó guardada para ${letter.signature || letter.senderUsername}.`, '💌');
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. CONTADOR DE REMITENTES ÚNICOS PARA MARZEL
+    // -----------------------------------------------------------------------
+    function getUniqueSendersCountForMarzel() {
+      const uniqueKeys = new Set();
+      state.allMarzelLetters.forEach(l => {
+        const key = (l.senderUsername && l.senderUsername !== 'invitado')
+          ? l.senderUsername.toLowerCase()
+          : (l.signature || 'anonimo').trim().toLowerCase();
+        if (key) uniqueKeys.add(key);
+      });
+      return uniqueKeys.size;
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. RENDERIZADO DE TODA LA INTERFAZ
+    // -----------------------------------------------------------------------
+    function renderAllUI() {
+      renderHeaderAuth();
+      renderSendersCounters();
+      renderFloatingMailboxWidget();
+
+      if (state.currentView === 'dashboard') {
+        renderDashboard();
+      } else if (state.currentView === 'compose') {
+        renderLivePreview();
+      } else if (state.currentView === 'mailbox') {
+        renderMailbox();
+      }
+    }
+
+    function renderHeaderAuth() {
+      const container = document.getElementById('header-auth-controls');
+      if (!state.currentUser) {
+        container.innerHTML = `
+          <button id="header-login-btn"
+            class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-ink text-cream hover:bg-ink/90 transition">
+            Ingresar
+          </button>
+        `;
+        document.getElementById('header-login-btn')?.addEventListener('click', () => navigateTo('auth'));
+      } else {
+        container.innerHTML = `
+          <button id="header-dash-btn"
+            class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-creamDark hover:bg-goldSoft/60 text-ink border border-goldSoft transition flex items-center gap-1.5">
+            <span>@${escapeHTML(state.currentUser.username)}</span>
+          </button>
+          <button id="header-logout-btn"
+            class="px-3 py-1.5 rounded-full text-xs font-medium text-inkMuted hover:text-ink border border-goldSoft/80 bg-white/70 transition">
+            Salir
+          </button>
+        `;
+        document.getElementById('header-dash-btn')?.addEventListener('click', () => navigateTo('dashboard'));
+        document.getElementById('header-logout-btn')?.addEventListener('click', handleLogout);
+      }
+    }
+
+    function renderSendersCounters() {
+      const count = getUniqueSendersCountForMarzel();
+      const label = count === 1 ? 'persona distinta' : 'personas distintas';
+
+      const landingCountEl = document.getElementById('landing-senders-count');
+      const landingLabelEl = document.getElementById('landing-senders-label');
+      const dashCountEl = document.getElementById('dashboard-senders-count');
+
+      if (landingCountEl) landingCountEl.textContent = count;
+      if (landingLabelEl) landingLabelEl.textContent = label;
+      if (dashCountEl) dashCountEl.textContent = count;
+    }
+
+    function renderFloatingMailboxWidget() {
+      const widget = document.getElementById('floating-mailbox-widget');
+      const badge = document.getElementById('floating-unread-badge');
+      const sub = document.getElementById('floating-mailbox-sub');
+
+      // El apartado flotante aparece cuando el usuario está autenticado y tiene buzón privado
+      if (!state.currentUser) {
+        widget.classList.add('hidden');
+        return;
+      }
+
+      const inboxLetters = state.letters.filter(l => l.recipient === state.currentUser.username);
+      const unreadCount = inboxLetters.filter(l => !l.read).length;
+
+      widget.classList.remove('hidden');
+      badge.textContent = unreadCount;
+      badge.classList.toggle('bg-rose-500', unreadCount > 0);
+      badge.classList.toggle('bg-gold', unreadCount === 0);
+
+      if (state.currentUser.username === 'marze') {
+        sub.textContent = unreadCount > 0 ? `${unreadCount} nueva${unreadCount === 1 ? '' : 's'} para Marzel` : 'Buzón de Marzel';
+      } else {
+        sub.textContent = `Buzón de @${state.currentUser.username}`;
+      }
+    }
+
+    function renderDashboard() {
+      if (!state.currentUser) return;
+      document.getElementById('dashboard-current-user').textContent = `@${state.currentUser.username}`;
+      document.getElementById('dashboard-marze-badge').classList.toggle('hidden', state.currentUser.username !== 'marze');
+
+      const inboxLetters = state.letters.filter(l => l.recipient === state.currentUser.username);
+      const unreadCount = inboxLetters.filter(l => !l.read).length;
+      document.getElementById('dashboard-unread-pill').textContent = unreadCount;
+      document.getElementById('dashboard-mailbox-btn-label').textContent =
+        state.currentUser.username === 'marze' ? 'Buzón de Marzel' : 'Cartas recibidas';
+
+      // Cartas enviadas por el usuario actual
+      const sentList = document.getElementById('sent-letters-list');
+      const sentLetters = state.letters
+        .filter(l => l.senderUsername === state.currentUser.username)
+        .sort((a, b) => getTimeValue(b.createdAt) - getTimeValue(a.createdAt));
+
+      if (sentLetters.length === 0) {
+        sentList.innerHTML = `
+          <div class="p-6 rounded-2xl bg-cream/70 border border-dashed border-goldSoft text-center text-xs text-inkMuted">
+            Aún no has enviado cartas en esta sesión. ¡Anímate a escribir la primera!
+          </div>
+        `;
+      } else {
+        sentList.innerHTML = sentLetters.map(l => `
+          <div class="p-4 rounded-2xl bg-cream/75 border border-goldSoft/80">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-semibold text-gold">Para Marzel Aranguren</span>
+              <span class="text-[11px] text-inkMuted">${escapeHTML(formatDate(l.createdAt))}</span>
+            </div>
+            <p class="text-xs font-medium text-ink mb-1">Por: ${escapeHTML(l.whatMarzelDid)}</p>
+            <p class="text-xs text-inkMuted line-clamp-2">${escapeHTML(l.message)}</p>
+            ${l.replyText ? `
+              <div class="mt-3 p-3 rounded-xl bg-rosePastel/70 border border-rose-200/80">
+                <span class="block text-[11px] font-bold text-ink">Respuesta de Marzel:</span>
+                <p class="text-xs text-ink mt-0.5">${escapeHTML(l.replyText)}</p>
+              </div>
+            ` : ''}
+          </div>
+        `).join('');
+      }
+
+      // Respuestas o cartas recibidas directamente en la cuenta del usuario
+      const repliesList = document.getElementById('direct-replies-list');
+      const receivedDirect = state.letters
+        .filter(l => l.recipient === state.currentUser.username)
+        .sort((a, b) => getTimeValue(b.createdAt) - getTimeValue(a.createdAt));
+
+      if (receivedDirect.length === 0) {
+        repliesList.innerHTML = `
+          <div class="p-6 rounded-2xl bg-cream/70 border border-dashed border-goldSoft text-center text-xs text-inkMuted">
+            ${state.currentUser.username === 'marze'
+              ? 'Aún no hay cartas en tu buzón. Cuando alguien envíe una, aparecerá aquí y en el botón flotante en tiempo real.'
+              : 'Aquí aparecerán las cartas o respuestas dirigidas directamente a tu cuenta.'}
+          </div>
+        `;
+      } else {
+        repliesList.innerHTML = receivedDirect.map(l => `
+          <button type="button" data-open-letter="${escapeHTML(l.id)}"
+            class="w-full text-left p-4 rounded-2xl ${l.read ? 'bg-cream/60' : 'bg-rosePastel/55'} hover:bg-creamDark/80 border border-goldSoft transition">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-bold text-ink">De: ${escapeHTML(l.signature || l.senderUsername)}</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold ${l.read ? 'bg-white text-inkMuted' : 'bg-gold text-white'}">
+                ${l.read ? 'Leída' : 'Nueva'}
+              </span>
+            </div>
+            <p class="text-xs text-inkMuted line-clamp-2">${escapeHTML(l.message)}</p>
+          </button>
+        `).join('');
+
+        repliesList.querySelectorAll('[data-open-letter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedLetterId = btn.getAttribute('data-open-letter');
+            navigateTo('mailbox');
+          });
+        });
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. RENDERIZADO DE VISTA PREVIA DEL EDITOR DE CARTAS
+    // -----------------------------------------------------------------------
+    function renderLivePreview() {
+      const card = document.getElementById('live-preview-card');
+      const didEl = document.getElementById('preview-did');
+      const bodyEl = document.getElementById('preview-body');
+      const sigEl = document.getElementById('preview-signature');
+      const badgeEl = document.getElementById('preview-ornament-badge');
+      const sealEl = document.getElementById('preview-seal');
+
+      // Limpiar clases de papel y fuente
+      card.classList.remove('paper-cream', 'paper-rose', 'paper-lavender', 'paper-peach', 'ornament-gold-border');
+      card.classList.add(state.compose.paper);
+      if (state.compose.ornament === 'gold-border') {
+        card.classList.add('ornament-gold-border');
+      }
+
+      bodyEl.classList.remove('font-serifEditorial', 'font-scriptWarm', 'font-sansClean', 'text-xl', 'text-2xl', 'text-base');
+      bodyEl.classList.add(state.compose.font);
+      if (state.compose.font === 'font-scriptWarm') {
+        bodyEl.classList.add('text-2xl');
+      } else if (state.compose.font === 'font-sansClean') {
+        bodyEl.classList.add('text-base');
+      } else {
+        bodyEl.classList.add('text-xl', 'sm:text-2xl');
+      }
+
+      if (state.compose.ornament === 'floral-corner') {
+        badgeEl.textContent = '🌿🌸';
+        sealEl.textContent = '🌿 Detalle floral';
+      } else if (state.compose.ornament === 'wax-seal') {
+        badgeEl.textContent = '🔖';
+        sealEl.textContent = '✦ Sello dorado';
+      } else {
+        badgeEl.textContent = '✦';
+        sealEl.textContent = '✧ Borde dorado';
+      }
+
+      didEl.textContent = state.compose.whatMarzelDid.trim()
+        ? `“${state.compose.whatMarzelDid.trim()}”`
+        : '“Un gesto o momento especial que quieres agradecer...”';
+
+      bodyEl.textContent = state.compose.message.trim()
+        ? state.compose.message.trim()
+        : 'Escribe tu mensaje de agradecimiento aquí para ver cómo cobra vida...';
+
+      const defaultSig = state.currentUser ? state.currentUser.username : 'Tu nombre';
+      sigEl.textContent = state.compose.signature.trim() || defaultSig;
+    }
+
+    // -----------------------------------------------------------------------
+    // 11. RENDERIZADO DEL BUZÓN Y LECTURA DESPLEGADA DE CARTA FÍSICA
+    // -----------------------------------------------------------------------
+    function renderMailbox() {
+      if (!state.currentUser) {
+        navigateTo('auth');
+        return;
+      }
+
+      const inbox = state.letters.filter(l => l.recipient === state.currentUser.username);
+      const isMarze = state.currentUser.username === 'marze';
+
+      document.getElementById('mailbox-heading').textContent =
+        isMarze ? 'Buzón de cartas para Marzel' : `Buzón privado de @${state.currentUser.username}`;
+      document.getElementById('mailbox-subheading').textContent =
+        isMarze
+          ? 'Todas las cartas de agradecimiento recibidas, ordenadas por fecha.'
+          : 'Solo se muestran las cartas dirigidas directamente a tu usuario.';
+
+      // Animación celebratoria cuando Marzel recibe su primera carta
+      const celebrationBox = document.getElementById('first-letter-celebration');
+      if (isMarze && inbox.length === 1 && !state.celebratedFirstLetter) {
+        celebrationBox.classList.remove('hidden');
+        state.celebratedFirstLetter = true;
+      } else if (inbox.length !== 1) {
+        celebrationBox.classList.add('hidden');
+      }
+
+      // Filtrado y ordenamiento
+      let filtered = [...inbox];
+      if (state.mailboxFilter === 'favorites') {
+        filtered = filtered.filter(l => Boolean(l.favorite));
+      }
+      filtered.sort((a, b) => {
+        const diff = getTimeValue(b.createdAt) - getTimeValue(a.createdAt);
+        return state.mailboxSort === 'newest' ? diff : -diff;
+      });
+
+      const listEl = document.getElementById('mailbox-letters-list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-8 rounded-2xl bg-white/85 border border-goldSoft text-center text-sm text-inkMuted">
+            ${state.mailboxFilter === 'favorites'
+              ? 'Aún no has marcado ninguna carta como favorita.'
+              : 'No hay cartas recibidas todavía.'}
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = filtered.map(letter => {
+          const isSelected = letter.id === state.selectedLetterId;
+          const senderName = letter.signature || letter.senderUsername || 'Anónimo';
+          return `
+            <button type="button" data-select-letter="${escapeHTML(letter.id)}"
+              class="w-full text-left p-4 rounded-2xl border transition-all ${
+                isSelected
+                  ? 'bg-white border-gold ring-2 ring-gold/25 shadow-card'
+                  : letter.read
+                    ? 'bg-white/85 hover:bg-white border-goldSoft shadow-soft'
+                    : 'bg-rosePastel/50 hover:bg-rosePastel/75 border-gold/55 shadow-soft'
+              }">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <div class="flex items-center gap-2 min-w-0">
+                  ${letter.favorite ? '<span class="text-gold text-sm">★</span>' : ''}
+                  <span class="font-semibold text-sm text-ink truncate">${escapeHTML(senderName)}</span>
+                </div>
+                <span class="shrink-0 text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                  letter.read ? 'bg-creamDark text-inkMuted' : 'bg-gold text-white'
+                }">
+                  ${letter.read ? 'Leída' : 'Nueva'}
+                </span>
+              </div>
+              <p class="text-[11px] text-inkMuted mb-1.5">${escapeHTML(formatDate(letter.createdAt))}</p>
+              <p class="text-xs text-ink line-clamp-2 leading-relaxed">${escapeHTML(letter.message)}</p>
+            </button>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('[data-select-letter]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const id = btn.getAttribute('data-select-letter');
+            state.selectedLetterId = id;
+            await markLetterAsRead(id);
+            renderMailbox();
+            renderFloatingMailboxWidget();
+          });
+        });
+      }
+
+      renderOpenedLetterReader(inbox);
+    }
+
+    function renderOpenedLetterReader(inbox) {
+      const readerPane = document.getElementById('mailbox-reader-pane');
+      const letter = inbox.find(l => l.id === state.selectedLetterId);
+
+      if (!letter) {
+        readerPane.innerHTML = `
+          <div class="bg-white/80 border border-dashed border-gold/50 rounded-3xl p-10 text-center text-inkMuted">
+            <div class="text-3xl mb-2">✉️</div>
+            <p class="font-serifEditorial text-xl text-ink">Selecciona una carta para abrirla</p>
+            <p class="text-xs mt-1">Se marcará como leída y desplegará suavemente como una carta física.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const paperClass = letter.paper || 'paper-cream';
+      const fontClass = letter.font || 'font-serifEditorial';
+      const ornamentClass = letter.ornament === 'gold-border' ? 'ornament-gold-border' : '';
+      const senderDisplay = letter.signature || letter.senderUsername || 'Anónimo';
+
+      readerPane.innerHTML = `
+        <article class="animate-unfold ${paperClass} ${ornamentClass} border rounded-3xl p-6 sm:p-9 shadow-card">
+          <!-- Cabecera de acciones sobre la carta -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-gold/25">
+            <div class="text-xs text-inkMuted">
+              Recibida el <strong class="text-ink">${escapeHTML(formatDate(letter.createdAt))}</strong>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="btn-toggle-favorite" type="button"
+                class="px-3 py-1.5 rounded-full text-xs font-semibold border transition flex items-center gap-1 ${
+                  letter.favorite
+                    ? 'bg-gold text-white border-gold'
+                    : 'bg-white/80 text-ink border-goldSoft hover:bg-creamDark'
+                }">
+                <span>${letter.favorite ? '★ Favorita' : '☆ Favorita'}</span>
+              </button>
+
+              <button id="btn-delete-letter" type="button"
+                class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/80 hover:bg-rose-50 text-rose-700 border border-rose-200 transition">
+                Eliminar
+              </button>
+            </div>
+          </div>
+
+          <!-- Motivo / Qué hizo Marzel -->
+          ${letter.whatMarzelDid ? `
+            <div class="mb-5 p-3.5 rounded-2xl bg-white/65 border border-gold/25">
+              <span class="block text-[11px] uppercase tracking-wider font-semibold text-inkMuted">Por haber hecho:</span>
+              <p class="text-sm font-medium text-ink mt-0.5">“${escapeHTML(letter.whatMarzelDid)}”</p>
+            </div>
+          ` : ''}
+
+          <!-- Cuerpo de la carta -->
+          <div class="${fontClass} text-xl sm:text-2xl text-ink leading-relaxed whitespace-pre-line break-words mb-7">
+            ${escapeHTML(letter.message)}
+          </div>
+
+          <!-- Firma -->
+          <div class="pt-4 border-t border-gold/25 flex items-center justify-between">
+            <div>
+              <span class="block text-[11px] text-inkMuted">Enviada por</span>
+              <span class="font-scriptWarm text-2xl text-ink">${escapeHTML(senderDisplay)}</span>
+              ${letter.senderUsername && letter.senderUsername !== 'invitado' ? `
+                <span class="block text-[11px] text-inkMuted">(@${escapeHTML(letter.senderUsername)})</span>
+              ` : ''}
+            </div>
+            <span class="text-2xl select-none">${letter.ornament === 'floral-corner' ? '🌿' : '💌'}</span>
+          </div>
+
+          <!-- Respuesta existente o formulario para responder -->
+          <div class="mt-7 pt-5 border-t border-gold/30">
+            <h4 class="font-serifEditorial font-bold text-xl text-ink mb-2">Responder a ${escapeHTML(senderDisplay)}</h4>
+            ${letter.replyText ? `
+              <div class="mb-3 p-3.5 rounded-2xl bg-white/80 border border-gold/35">
+                <span class="block text-[11px] font-bold text-gold uppercase tracking-wider">Respuesta guardada:</span>
+                <p class="text-sm text-ink mt-1 whitespace-pre-line">${escapeHTML(letter.replyText)}</p>
+              </div>
+            ` : ''}
+
+            <form id="reply-letter-form" class="space-y-2.5">
+              <textarea id="reply-textarea" rows="3" maxlength="800" required
+                placeholder="Escribe una respuesta cálida para agradecer este mensaje..."
+                class="w-full p-3.5 rounded-2xl bg-white/85 border border-goldSoft focus:bg-white focus:border-gold focus:outline-none text-sm text-ink">${escapeHTML(letter.replyText || '')}</textarea>
+              <button type="submit"
+                class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold to-goldBright text-white text-xs font-semibold shadow-soft hover:brightness-105 transition">
+                ${letter.replyText ? 'Actualizar respuesta' : 'Enviar respuesta'}
+              </button>
+            </form>
+          </div>
+        </article>
+      `;
+
+      document.getElementById('btn-toggle-favorite')?.addEventListener('click', () => toggleFavoriteLetter(letter.id));
+      document.getElementById('btn-delete-letter')?.addEventListener('click', () => deleteLetterById(letter.id));
+      document.getElementById('reply-letter-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const txt = document.getElementById('reply-textarea').value;
+        await replyToLetter(letter.id, txt);
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 12. EVENT LISTENERS INICIALES DE LA APLICACIÓN
+    // -----------------------------------------------------------------------
+    function initEmojiPicker() {
+      const emojis = ['💛', '🌸', '✨', '🤗', '🌷', '🕊️', '💌', '☀️', '🌿', '💫'];
+      const container = document.getElementById('emoji-picker');
+      const msgInput = document.getElementById('letter-message');
+
+      container.innerHTML = emojis.map(em => `
+        <button type="button" data-emoji="${em}"
+          class="w-9 h-9 rounded-xl bg-cream hover:bg-rosePastel border border-goldSoft text-base flex items-center justify-center transition">
+          ${em}
+        </button>
+      `).join('');
+
+      container.querySelectorAll('[data-emoji]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const em = btn.getAttribute('data-emoji');
+          msgInput.value = (msgInput.value || '') + em;
+          state.compose.message = msgInput.value;
+          renderLivePreview();
+          msgInput.focus();
+        });
+      });
+    }
+
+    function bindEvents() {
+      // Navegación portada y botones principales
+      document.getElementById('nav-home-btn').addEventListener('click', () => navigateTo('landing'));
+      document.querySelectorAll('[data-back-home]').forEach(el => {
+        el.addEventListener('click', () => navigateTo('landing'));
+      });
+
+      document.getElementById('btn-comenzar').addEventListener('click', () => {
+        if (state.currentUser) {
+          navigateTo('dashboard');
+        } else {
+          state.authTab = 'register';
+          syncAuthTabs();
+          navigateTo('auth');
+        }
+      });
+
+      document.getElementById('btn-landing-write-direct').addEventListener('click', () => {
+        navigateTo('compose');
+      });
+
+      // Pestañas de autenticación
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+
+      function syncAuthTabs() {
+        const isLogin = state.authTab === 'login';
+        tabLogin.className = isLogin
+          ? 'py-2.5 rounded-lg text-sm font-semibold bg-white text-ink shadow-sm transition'
+          : 'py-2.5 rounded-lg text-sm font-semibold text-inkMuted hover:text-ink transition';
+        tabRegister.className = !isLogin
+          ? 'py-2.5 rounded-lg text-sm font-semibold bg-white text-ink shadow-sm transition'
+          : 'py-2.5 rounded-lg text-sm font-semibold text-inkMuted hover:text-ink transition';
+        document.getElementById('auth-submit-btn').innerHTML = `<span>${isLogin ? 'Iniciar sesión' : 'Crear cuenta'}</span>`;
+        document.getElementById('auth-error-box').classList.add('hidden');
+        updateMarzeNotice();
+      }
+
+      tabLogin.addEventListener('click', () => { state.authTab = 'login'; syncAuthTabs(); });
+      tabRegister.addEventListener('click', () => { state.authTab = 'register'; syncAuthTabs(); });
+
+      document.getElementById('auth-username').addEventListener('input', updateMarzeNotice);
+
+      // Envío de formulario de autenticación
+      document.getElementById('auth-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById('auth-error-box');
+        errBox.classList.add('hidden');
+
+        const rawUser = document.getElementById('auth-username').value;
+        const username = normalizeUsername(rawUser);
+        const password = document.getElementById('auth-password').value;
+
+        if (!isValidUsername(username)) {
+          errBox.textContent = 'Usa entre 3 y 24 caracteres (letras minúsculas, números, guion o guion bajo).';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        if (password.length < 6) {
+          errBox.textContent = 'La contraseña debe tener al menos 6 caracteres.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        const submitBtn = document.getElementById('auth-submit-btn');
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Validando...</span>';
+
+        try {
+          if (state.authTab === 'register') {
+            await handleRegisterUser(username, password);
+            showToast('¡Bienvenida/o!', `Cuenta @${username} lista.`, '✨');
+          } else {
+            await handleLoginUser(username, password);
+            showToast('Sesión iniciada', `Hola de nuevo, @${username}.`, '🌸');
+          }
+          document.getElementById('auth-form').reset();
+          navigateTo('dashboard');
+        } catch (err) {
+          errBox.textContent = err.message || 'Ocurrió un error al autenticar.';
+          errBox.classList.remove('hidden');
+        } finally {
+          submitBtn.disabled = false;
+          syncAuthTabs();
+        }
+      });
+
+      // Acceso rápido de invitado de prueba
+      document.getElementById('btn-demo-sender').addEventListener('click', async () => {
+        const demoName = 'sofia_luz';
+        const demoPass = 'invitada2026';
+        try {
+          const exists = await checkUsernameExists(demoName);
+          if (exists) {
+            await handleLoginUser(demoName, demoPass);
+          } else {
+            await handleRegisterUser(demoName, demoPass);
+          }
+          navigateTo('dashboard');
+          showToast('Invitada conectada', 'Has entrado como @sofia_luz para enviar cartas a Marzel.', '🌷');
+        } catch (err) {
+          showToast('Aviso', err.message, '⚠️');
+        }
+      });
+
+      // Botones del panel principal
+      document.getElementById('btn-go-compose').addEventListener('click', () => navigateTo('compose'));
+      document.getElementById('btn-go-mailbox-view').addEventListener('click', () => navigateTo('mailbox'));
+      document.getElementById('btn-back-from-compose').addEventListener('click', () => {
+        navigateTo(state.currentUser ? 'dashboard' : 'landing');
+      });
+      document.getElementById('btn-back-from-mailbox').addEventListener('click', () => navigateTo('dashboard'));
+
+      // Apartado flotante «Cartas recibidas»
+      document.getElementById('floating-mailbox-btn').addEventListener('click', () => {
+        if (!state.currentUser) {
+          navigateTo('auth');
+          return;
+        }
+        navigateTo('mailbox');
+      });
+
+      // Editor de carta: cambios en campos y personalización
+      document.getElementById('letter-what-marzel-did').addEventListener('input', (e) => {
+        state.compose.whatMarzelDid = e.target.value;
+        renderLivePreview();
+      });
+      document.getElementById('letter-message').addEventListener('input', (e) => {
+        state.compose.message = e.target.value;
+        renderLivePreview();
+      });
+      document.getElementById('letter-signature').addEventListener('input', (e) => {
+        state.compose.signature = e.target.value;
+        renderLivePreview();
+      });
+
+      document.querySelectorAll('.paper-option').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.paper-option').forEach(b => {
+            b.classList.remove('border-2', 'border-gold');
+            b.classList.add('border', 'border-goldSoft');
+          });
+          btn.classList.remove('border', 'border-goldSoft');
+          btn.classList.add('border-2', 'border-gold');
+          state.compose.paper = btn.getAttribute('data-paper');
+          renderLivePreview();
+        });
+      });
+
+      document.querySelectorAll('.font-option').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.font-option').forEach(b => {
+            b.classList.remove('border-2', 'border-gold', 'bg-creamDark/60');
+            b.classList.add('border', 'border-goldSoft', 'bg-white');
+          });
+          btn.classList.remove('border', 'border-goldSoft', 'bg-white');
+          btn.classList.add('border-2', 'border-gold', 'bg-creamDark/60');
+          state.compose.font = btn.getAttribute('data-font');
+          renderLivePreview();
+        });
+      });
+
+      document.querySelectorAll('.ornament-option').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.ornament-option').forEach(b => {
+            b.classList.remove('border-2', 'border-gold', 'bg-creamDark/60');
+            b.classList.add('border', 'border-goldSoft', 'bg-white');
+          });
+          btn.classList.remove('border', 'border-goldSoft', 'bg-white');
+          btn.classList.add('border-2', 'border-gold', 'bg-creamDark/60');
+          state.compose.ornament = btn.getAttribute('data-ornament');
+          renderLivePreview();
+        });
+      });
+
+      // Enviar carta con animación de sobre viajando
+      document.getElementById('compose-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const sendBtn = document.getElementById('btn-send-letter');
+        sendBtn.disabled = true;
+        sendBtn.innerHTML = '<span>Enviando carta...</span>';
+
+        try {
+          await sendLetterToMarzel(state.compose);
+
+          // Limpiar formulario para próxima carta
+          state.compose.whatMarzelDid = '';
+          state.compose.message = '';
+          state.compose.signature = '';
+          document.getElementById('compose-form').reset();
+          renderLivePreview();
+
+          // Navegar a pantalla de confirmación con sobre animado
+          navigateTo('sent-confirmation');
+
+          // Reiniciar animación del sobre viajero
+          const env = document.getElementById('flying-envelope');
+          env.classList.remove('animate-fly-envelope');
+          void env.offsetWidth;
+          env.classList.add('animate-fly-envelope');
+        } catch (err) {
+          showToast('No se pudo enviar', err.message || 'Inténtalo de nuevo.', '⚠️');
+        } finally {
+          sendBtn.disabled = false;
+          sendBtn.innerHTML = `
+            <span>Enviar carta</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+            </svg>
+          `;
+        }
+      });
+
+      document.getElementById('btn-write-another').addEventListener('click', () => navigateTo('compose'));
+      document.getElementById('btn-back-dashboard-after-send').addEventListener('click', () => {
+        navigateTo(state.currentUser ? 'dashboard' : 'landing');
+      });
+
+      // Filtros y orden del buzón
+      const filterAll = document.getElementById('filter-all');
+      const filterFav = document.getElementById('filter-favorites');
+
+      filterAll.addEventListener('click', () => {
+        state.mailboxFilter = 'all';
+        filterAll.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-gold text-white transition';
+        filterFav.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-inkMuted hover:text-ink transition';
+        renderMailbox();
+      });
+
+      filterFav.addEventListener('click', () => {
+        state.mailboxFilter = 'favorites';
+        filterFav.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-gold text-white transition';
+        filterAll.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-inkMuted hover:text-ink transition';
+        renderMailbox();
+      });
+
+      document.getElementById('sort-letters').addEventListener('change', (e) => {
+        state.mailboxSort = e.target.value;
+        renderMailbox();
+      });
+
+      // Modal de configuración de Firebase
+      const fbModal = document.getElementById('firebase-modal');
+      const fbFeedback = document.getElementById('firebase-modal-feedback');
+
+      document.getElementById('open-firebase-btn').addEventListener('click', () => {
+        fbFeedback.classList.add('hidden');
+        const saved = sessionStorage.getItem(FB_CONFIG_KEY);
+        if (saved) {
+          try {
+            document.getElementById('firebase-config-input').value = JSON.stringify(JSON.parse(saved), null, 2);
+          } catch (_) {}
+        }
+        fbModal.classList.remove('hidden');
+      });
+
+      document.getElementById('close-firebase-modal').addEventListener('click', () => fbModal.classList.add('hidden'));
+      document.getElementById('btn-cancel-firebase').addEventListener('click', () => fbModal.classList.add('hidden'));
+
+      document.getElementById('btn-save-firebase-config').addEventListener('click', async () => {
+        const raw = document.getElementById('firebase-config-input').value;
+        fbFeedback.classList.remove('hidden');
+        try {
+          const parsedConfig = parseFirebaseConfig(raw);
+          await setupFirebaseWithConfig(parsedConfig, true);
+          fbFeedback.className = 'mb-4 p-3 rounded-xl text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-800';
+          fbFeedback.textContent = '¡Firebase conectado! Ahora la autenticación y las cartas se sincronizan en Firestore.';
+          setTimeout(() => fbModal.classList.add('hidden'), 1100);
+        } catch (err) {
+          fbFeedback.className = 'mb-4 p-3 rounded-xl text-xs font-medium bg-rose-50 border border-rose-200 text-rose-700';
+          fbFeedback.textContent = err.message || 'Configuración inválida.';
+        }
+      });
+
+      document.getElementById('btn-reset-memory-mode').addEventListener('click', () => {
+        switchToMemoryMode();
+        fbModal.classList.add('hidden');
+        showToast('Modo local activado', 'Trabajando en memoria local sin conexión externa.', '💾');
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 13. ARRANQUE DE LA APLICACIÓN
+    // -----------------------------------------------------------------------
+    async function boot() {
+      initEmojiPicker();
+      bindEvents();
+
+      // Si existe configuración de Firebase guardada en esta sesión, intentar conectarla
+      const savedFb = sessionStorage.getItem(FB_CONFIG_KEY);
+      if (savedFb) {
+        try {
+          const cfg = JSON.parse(savedFb);
+          await setupFirebaseWithConfig(cfg, false);
+          return;
+        } catch (_) {
+          sessionStorage.removeItem(FB_CONFIG_KEY);
+        }
+      }
+
+      updateBackendBadge();
+      refreshMemoryData();
+      renderAllUI();
+    }
+
+    boot();
+  </script>
+</body>
+</html>
